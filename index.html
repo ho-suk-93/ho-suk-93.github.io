@@ -1,0 +1,252 @@
+---
+layout: default
+permalink: /
+---
+{%- assign cv = site.data.cv -%}
+{%- assign p = cv.profile -%}
+
+<header class="intro">
+  <img class="portrait" src="{{ '/assets/img/H_S_700.jpg' | relative_url }}" alt="Portrait of {{ p.name }}" width="700" height="700" />
+  <div class="intro-text">
+    <h1 class="name">{{ p.name }}</h1>
+    <p class="role">{{ p.role }}, {{ p.org }}<br /><span class="unit">{{ p.unit }}, {{ p.location }}</span></p>
+    <p class="bio">{{ p.bio }}</p>
+    <ul class="links">
+      <li><a class="cv-button" href="{{ p.cv | relative_url }}">Download CV (PDF)</a></li>
+      <li><a href="mailto:{{ p.email }}">{{ p.email }}</a></li>
+      <li><a href="{{ p.scholar }}">Google Scholar</a></li>
+      <li><a href="https://github.com/{{ p.github }}">GitHub</a></li>
+      <li><a href="{{ p.linkedin }}">LinkedIn</a></li>
+    </ul>
+  </div>
+  <figure class="figure">
+    {% include trajectory.svg %}
+    <figcaption>One observed track, three predicted futures, and how sure the model is about each. My work is about acting safely on predictions like these.</figcaption>
+  </figure>
+</header>
+
+<!-- Career & education ------------------------------------------------- -->
+<section id="experience" data-label="Career & education">
+  <h2>Career &amp; education</h2>
+  <ol class="entries timeline">
+    {%- for e in cv.experience %}
+    <li class="entry{% if forloop.first %} is-now{% endif %}">
+      <div class="gutter">{% include range.html start=e.start end=e.end %}</div>
+      <div class="body">
+        <h3>{{ e.title }}<span class="at">, {{ e.org }}</span></h3>
+        {%- for d in e.details %}
+        <p class="detail">{{ d }}</p>
+        {%- endfor %}
+        <p class="meta">{{ e.location }}</p>
+        {%- if e.gpa or e.dissertation or e.advisor %}
+        <dl class="facts">
+          {%- if e.dissertation %}<dt>Dissertation</dt><dd>{{ e.dissertation }}</dd>{% endif %}
+          {%- if e.advisor %}<dt>Advisor</dt><dd>{{ e.advisor }}</dd>{% endif %}
+          {%- if e.gpa %}<dt>GPA</dt><dd>{{ e.gpa }}</dd>{% endif %}
+        </dl>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Research ------------------------------------------------------------ -->
+<section id="research" data-label="Research">
+  <h2>Research</h2>
+  <h3 class="group">Main areas</h3>
+  <ul class="areas">
+    {%- for r in cv.research.main %}
+    <li>
+      <h4>{{ r.title }}</h4>
+      <p>{{ r.description }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <h3 class="group">Related areas</h3>
+  <ul class="areas areas-sub">
+    {%- for r in cv.research.sub %}
+    <li>
+      <h4>{{ r.title }}</h4>
+      <p>{{ r.description }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<!-- Publications -------------------------------------------------------- -->
+<section id="publications" data-label="Publications">
+  <h2>Publications</h2>
+  <p class="lede">{{ cv.publications | size }} papers, chapters, and books. An asterisk (*) marks equal contribution. Citations are on <a href="{{ p.scholar }}">Google Scholar</a>.</p>
+  <ol class="entries pubs">
+    {%- assign last_year = "" -%}
+    {%- for pub in cv.publications %}
+    {%- assign year = pub.date | slice: 0, 4 %}
+    <li class="entry{% if year != last_year %} new-year{% endif %}">
+      <div class="gutter">{% if year != last_year %}<span class="year">{{ year }}</span>{% endif %}</div>
+      <div class="body">
+        <h3 class="pub-title">{{ pub.title }}</h3>
+        {%- if pub.title_ko %}<p class="ko" lang="ko">{{ pub.title_ko }}</p>{% endif %}
+        <p class="authors">
+          {%- for a in pub.authors -%}
+            {%- if a contains p.name -%}<mark class="me">{{ a }}</mark>{%- else -%}{{ a }}{%- endif -%}
+            {%- unless forloop.last %}, {% endunless -%}
+          {%- endfor -%}
+        </p>
+        <p class="venue"><cite>{{ pub.venue }}</cite>
+          {%- case pub.type -%}
+            {%- when "Conference Workshop" %} <span class="kind">[Workshop]</span>
+            {%- when "Conference - Oral" %} <span class="kind">[Conference, oral]</span>
+            {%- else %} <span class="kind">[{{ pub.type }}]</span>
+          {%- endcase -%}
+        </p>
+        {%- if pub.honor %}<p class="honor"><span>{{ pub.honor_label }}:</span> {{ pub.honor }}</p>{% endif %}
+        {%- if pub.keywords %}<p class="keywords">{{ pub.keywords | join: ", " }}</p>{% endif %}
+      </div>
+    </li>
+    {%- assign last_year = year -%}
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Patents ------------------------------------------------------------- -->
+<section id="patents" data-label="Patents">
+  <h2>Patents</h2>
+  <ol class="entries">
+    {%- for pt in cv.patents %}
+    <li class="entry">
+      <div class="gutter"><span class="when"><time>{{ pt.date }}</time></span></div>
+      <div class="body">
+        <h3>{{ pt.title }}</h3>
+        {%- if pt.title_ko %}<p class="ko" lang="ko">{{ pt.title_ko }}</p>{% endif %}
+        <p class="meta">Application No. {{ pt.number }} ({{ pt.country }})</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Projects ------------------------------------------------------------ -->
+<section id="projects" data-label="Projects">
+  <h2>Projects</h2>
+  <ol class="entries">
+    {%- for pr in cv.projects %}
+    <li class="entry">
+      <div class="gutter">{% include range.html start=pr.start end=pr.end %}</div>
+      <div class="body">
+        <h3>{{ pr.title }}</h3>
+        {%- if pr.title_ko %}<p class="ko" lang="ko">{{ pr.title_ko }}</p>{% endif %}
+        <ul class="points">
+          {%- for it in pr.items %}
+          <li>{{ it }}</li>
+          {%- endfor %}
+        </ul>
+        <p class="meta">Sponsor: {{ pr.sponsor }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Awards -------------------------------------------------------------- -->
+<section id="awards" data-label="Awards">
+  <h2>Awards</h2>
+  <ol class="entries">
+    {%- for a in cv.awards %}
+    <li class="entry">
+      <div class="gutter"><span class="when"><time>{{ a.date }}</time></span></div>
+      <div class="body">
+        <h3>{{ a.title }}</h3>
+        <p class="meta">{{ a.detail }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Academic services --------------------------------------------------- -->
+<section id="academic-services" data-label="Academic services">
+  <h2>Academic services</h2>
+  <ol class="entries">
+    {%- for s in cv.academic_services %}
+    <li class="entry">
+      <div class="gutter"><span class="when"><time>{{ s.date }}</time></span></div>
+      <div class="body">
+        <h3>{{ s.event }}</h3>
+        <p class="meta"><strong class="svc-role{% if s.role == 'Organizer' %} is-lead{% endif %}">{{ s.role }}</strong>, {{ s.location }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Skills -------------------------------------------------------------- -->
+<section id="skills" data-label="Skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    {%- for s in cv.skills %}
+    <div>
+      <dt>{{ s.area }}</dt>
+      <dd>
+        {%- if s.text -%}{{ s.text }}{%- else -%}
+        <span class="main">{{ s.main }}</span>{% if s.sub %}<span class="sub">Also {{ s.sub }}</span>{% endif %}
+        {%- endif -%}
+      </dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>
+
+<!-- Certificates, programs, other services: secondary detail ---------------- -->
+<div class="minor">
+  <section id="certificates" data-label="Certificates">
+    <h2>Certificates</h2>
+    <ol class="entries">
+      {%- for c in cv.certificates %}
+      <li class="entry">
+        <div class="gutter"><span class="when"><time>{{ c.date }}</time></span></div>
+        <div class="body">
+          <h3>{{ c.title }}</h3>
+          {%- if c.title_ko %}<p class="ko" lang="ko">{{ c.title_ko }}</p>{% endif %}
+          {%- if c.score %}<p class="detail">{{ c.score }}</p>{% endif %}
+          <p class="meta">{{ c.issuer }}{% if c.number %}, issue no. {{ c.number }}{% endif %}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section id="educational-programs" data-label="Educational programs">
+    <h2>Educational programs</h2>
+    <ol class="entries">
+      {%- for e in cv.educational_programs %}
+      <li class="entry">
+        <div class="gutter">{% include range.html start=e.start end=e.end %}</div>
+        <div class="body">
+          <h3>{{ e.title }}</h3>
+          {%- if e.title_ko %}<p class="ko" lang="ko">{{ e.title_ko }}</p>{% endif %}
+          <p class="meta">{{ e.detail }}</p>
+          {%- if e.honor %}<p class="honor"><span>Awarded:</span> {{ e.honor }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section id="other-services" data-label="Other services">
+    <h2>Other services</h2>
+    <ol class="entries">
+      {%- for o in cv.other_services %}
+      <li class="entry">
+        <div class="gutter">{% include range.html start=o.start end=o.end %}</div>
+        <div class="body">
+          <h3>{{ o.title }}</h3>
+          {%- if o.title_ko %}<p class="ko" lang="ko">{{ o.title_ko }}</p>{% endif %}
+          {%- if o.role %}<p class="detail">{{ o.role }}</p>{% endif %}
+          {%- if o.detail %}<p class="meta">{{ o.detail }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+</div>

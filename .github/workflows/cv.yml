@@ -1,0 +1,46 @@
+# Rebuilds assets/cv/CV.pdf whenever the CV data or template changes on main.
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_data/cv.yml"
+      - "cv/**"
+      - ".github/workflows/cv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cv
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Typst
+        run: pip install "typst==0.15.2"
+
+      - name: Build CV.pdf
+        run: sh cv/build.sh
+
+      - name: Commit CV.pdf if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cv/CV.pdf
+          if git diff --cached --quiet; then
+            echo "CV.pdf is unchanged."
+          else
+            git commit -m "Rebuild CV.pdf from _data/cv.yml"
+            git push
+          fi

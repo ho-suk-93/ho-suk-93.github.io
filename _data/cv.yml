@@ -1,0 +1,452 @@
+# ---------------------------------------------------------------------------
+# Single source of truth for the website (index.html) and the CV (cv/cv.typ).
+#
+# - Edit this file only. The site re-renders automatically on GitHub Pages.
+# - To rebuild the PDF:  typst compile --root . cv/cv.typ assets/cv/CV.pdf
+# - Keep every date in quotes ("2025.10"), otherwise YAML reads it as a number
+#   and 2025.10 becomes 2025.1.
+# - In author lists, write your own name exactly as `profile.name` so that it
+#   is highlighted. Append * for equal contribution.
+# ---------------------------------------------------------------------------
+
+profile:
+  name: "Ho Suk"
+  role: "Staff Engineer"
+  org: "Samsung Electronics"
+  unit: "Intelligent Platform R&D Group"
+  location: "Suwon, South Korea"
+  # Short introduction shown under your name. Written from the content of the
+  # site; please check the wording.
+  bio: >-
+    I am a Staff Engineer in the Intelligent Platform R&D Group at Samsung
+    Electronics. My research asks how AI-based autonomous systems can stay safe
+    when their own models are uncertain, drawing on uncertainty quantification,
+    trajectory prediction, deep reinforcement learning, and the ISO 26262 and
+    ISO 21448 (SOTIF) safety standards. At Yonsei University, as a Ph.D.
+    student and then a postdoctoral researcher, I developed autonomous vehicles
+    and delivery-robot systems and demonstrated them on public roads in Seoul.
+  email: "sukho93@yonsei.ac.kr"
+  website: "https://ho-suk-93.github.io"
+  scholar: "https://scholar.google.com/citations?user=OSkFZZAAAAAJ&hl=en"
+  github: "ho-suk-93"
+  linkedin: "https://www.linkedin.com/in/ho-suk-6652a7106/"
+  cv: "/assets/cv/CV.pdf"
+
+# kind: work | education
+experience:
+  - title: "Staff Engineer"
+    org: "Samsung Electronics"
+    kind: work
+    details:
+      - "Intelligent Platform R&D Group"
+    location: "Suwon, South Korea"
+    start: "2026.10"
+    end: "Present"
+
+  - title: "Postdoctoral Researcher"
+    org: "Yonsei University"
+    kind: work
+    location: "Incheon, South Korea"
+    start: "2025.03"
+    end: "2026.09"
+
+  - title: "Ph.D. in Engineering"
+    org: "Yonsei University"
+    kind: education
+    details:
+      - "Integrated Technology"
+      - "Intelligent Semiconductor Technology (Interdisciplinary Major)"
+    location: "Seoul, South Korea"
+    start: "2018.07"
+    end: "2025.02"
+    gpa: "4.16/4.3 (4.29/4.5)"
+    dissertation: "Autonomous driving to ensure safety under the uncertainty of artificial intelligence"
+    advisor: "Prof. Shiho Kim"
+
+  - title: "B.S. of Arts & Science in Engineering"
+    org: "Yonsei University"
+    kind: education
+    details:
+      - "Economics & Computer Sciences and Engineering (Double Major)"
+    location: "Seoul, South Korea"
+    start: "2012.03"
+    end: "2017.08"
+
+# `short` is the keyword used in compact lists (CV); `title` is the full name.
+research:
+  main:
+    - short: "Autonomous Driving / Autonomous Vehicle & Delivery Robot"
+      title: "Autonomous Driving / Autonomous Vehicle & Delivery Robot"
+      description: "Development of three autonomous vehicles to obtain autonomous driving permits from the Ministry of Land, Infrastructure and Transport of South Korea. Demonstration and deployment of autonomous agents in the dynamic real-world environment such as Seoul metropolitan area."
+    - short: "Time-series Trajectory Prediction"
+      title: "Time-series Trajectory Prediction"
+      description: "Research on predicting the trajectory of agents, such as vehicles, using GNSS time-series data and images to understand their intentions and provide a basis for system's decision-making."
+    - short: "Uncertainty Quantification"
+      title: "Uncertainty Quantification"
+      description: "Research on quantifying the uncertainty in the predictions of deep learning models using methods such as Deep Ensembles, Monte Carlo Dropout, and Deterministic Single Forward Pass, thereby enabling robust decision-making even in ambiguous or unfamiliar data distributions."
+    - short: "ISO Standard for Vehicle Safety"
+      title: "ISO Standard for Vehicle Safety (ISO 26262, ISO 21448)"
+      description: "Research on ISO 26262 Functional Safety, and ISO 21448 SOTIF for ensuring the safety of AI-based autonomous vehicles."
+    - short: "Deep Reinforcement Learning"
+      title: "Deep Reinforcement Learning"
+      description: "Research on training adaptive deep learning agents in environments that are difficult to define with loss functions using reward function-based reinforcement learning, and applying it to the decision systems of autonomous vehicles and autonomous delivery robots."
+  sub:
+    - short: "Simulation (CARLA, MuJoCo)"
+      title: "Simulation (CARLA, MuJoCo)"
+      description: "Utilization of the Unreal Engine 4-based CARLA simulator for autonomous driving and the MuJoCo simulator for reinforcement learning."
+    - short: "Positioning & Localization"
+      title: "Positioning & Localization"
+      description: "Utilization of GNSS(Global Navigation Satellite System), RTK(Real-Time Kinematic), and INS(Inertial Navigation System) to achieve accurate positioning in urban areas with severe multipath phenomenon."
+    - short: "Infrared Thermography"
+      title: "Infrared Thermography"
+      description: "Utilization of LWIR(Long-Wave InfraRed) camera to perceive objects at night, in backlight, and in adverse weather conditions."
+    - short: "VLM for Autonomous Driving"
+      title: "VLM for Autonomous Driving"
+      description: "Research on fine-tuning VLM(Vision-Language Model) using LoRA(Low-Rank Adaptation) and applying VLM to autonomous driving decision-making systems."
+    - short: "Zero-Knowledge Proof"
+      title: "Zero-Knowledge Proof for Physical AI"
+      description: "Research on ZKP(Zero-Knowledge Proof) for AI Robot and V2X(Vehicle to Everything)."
+    - short: "Task/Domain Generalization"
+      title: "Task/Domain Generalization"
+      description: "Research on Meta Learning, Transfer Learning, and Domain Adaptation for AI model's generalization on various task or domain."
+
+# Newest first. `type` is shown after the venue.
+publications:
+  - title: "SFF Rendering-Based Uncertainty Prediction using VisionLLM"
+    keywords: ["VLM (Vision Language Model)", "LoRA-based Fine Tuning"]
+    authors: ["Junyong Lee*", "Jeihee Cho*", "Ho Suk*", "Shiho Kim"]
+    venue: "AAAI 2025 Workshop on Planning in the Era of LLMs (LM4Plan)"
+    type: "Conference Workshop"
+    date: "2025.03"
+
+  - title: "Automotive Software Development Methodologies and Standards"
+    title_ko: "자동차 소프트웨어 개발 방법론 및 표준"
+    keywords: ["Agile", "DevOps", "ISO 26262", "ISO 21448", "AUTOSAR", "ASPICE"]
+    authors: ["Ho Suk"]
+    venue: "Automotive Software"
+    type: "Book"
+    date: "2025.02"
+
+  - title: "Uncertainty-Aware Multimodal Trajectory Prediction via a Single Inference from a Single Model"
+    keywords: ["Uncertainty Quantification", "Trajectory Prediction", "Autonomous Driving"]
+    authors: ["Ho Suk", "Shiho Kim"]
+    venue: "Sensors"
+    type: "Journal"
+    date: "2025.01"
+    honor: "Editor's Choice Article"
+    honor_label: "Selected"
+
+  - title: "Uncertainty as a criterion for SOTIF evaluation of deep learning models in autonomous driving systems"
+    keywords: ["Uncertainty Quantification", "Out-of-Distribution Detection", "AI Safety", "Trustworthy System", "Autonomous Driving"]
+    authors: ["Ho Suk", "Shiho Kim"]
+    venue: "NeurIPS 2024 Workshop on Bayesian Decision-making and Uncertainty"
+    type: "Conference Workshop"
+    date: "2024.12"
+
+  - title: "Addressing uncertainty challenges for autonomous driving in real-world environments"
+    keywords: ["Uncertainty Quantification", "Aleatoric Uncertainty", "Epistemic Uncertainty", "Driving-related Uncertainty"]
+    authors: ["Ho Suk*", "Yerin Lee*", "Taewoo Kim", "Shiho Kim"]
+    venue: "Advances in Computers"
+    type: "Journal"
+    date: "2023.07"
+
+  - title: "Offline reinforcement learning methods for real-world problems"
+    keywords: ["Reinforcement Learning", "Offline Learning", "Domain Generalization"]
+    authors: ["Taewoo Kim*", "Ho Suk*", "Shiho Kim"]
+    venue: "Advances in Computers"
+    type: "Journal"
+    date: "2023.05"
+
+  - title: "Hardware Accelerators for Autonomous Vehicles"
+    keywords: ["Hardware Accelerator", "ISO 26262", "ISO 21448", "Autonomous Vehicle"]
+    authors: ["Junekyo Jhung*", "Ho Suk*", "Hyungbin Park*", "Shiho Kim"]
+    venue: "Artificial Intelligence and Hardware Accelerators"
+    type: "Book"
+    date: "2023.03"
+
+  - title: "Rationale-aware Autonomous Driving Policy utilizing Safety Force Field implemented on CARLA Simulator"
+    keywords: ["Trajectory Prediction", "Risk Assessment", "Driving Policy", "CARLA Simulator"]
+    authors: ["Ho Suk*", "Taewoo Kim*", "Hyungbin Park", "Pamul Yadav", "Junyong Lee", "Shiho Kim"]
+    venue: "NeurIPS 2022 Workshop: Machine Learning for Autonomous Driving"
+    type: "Conference Workshop"
+    date: "2022.12"
+
+  - title: "Verification and Validation of Euro NCAP Scenarios based on Simulation of Responsibility-Sensitive Safety (RSS) and Safety Force Field (SFF) Metrics"
+    keywords: ["Simulation-based Validation", "Driving Policy", "CARLA Simulator", "Scenario Generation"]
+    authors: ["Ho Suk*", "Junekyo Jhung*", "Taewoo Kim", "Hyungbin Park", "Minseok Won", "Cheolhee Yoon", "Shiho Kim"]
+    venue: "ASAM International Conference 2022"
+    type: "Conference - Oral"
+    date: "2022.11"
+
+  - title: "Learning unsupervised disentangled skill latents to adapt unseen task and morphological modifications"
+    keywords: ["Reinforcement Learning", "Variational AutoEncoder", "Skill Latent Embedding", "Zero-shot Adaptation"]
+    authors: ["Taewoo Kim", "Pamul Yadav", "Ho Suk", "Shiho Kim"]
+    venue: "Engineering Applications of Artificial Intelligence"
+    type: "Journal"
+    date: "2022.11"
+
+  - title: "Self-supervised Learning for Frontal Camera Input based Real-time Localization of Autonomous Vehicles"
+    title_ko: "자율주행차를 위한 전방 카메라 이미지 기반 자가 지도 학습 실시간 위치 추정 기술"
+    keywords: ["Positioning", "HD Map"]
+    authors: ["Taewoo Kim", "Ho Suk", "Junekyo Jhung", "Hyungbin Park", "Shiho Kim"]
+    venue: "Summer Annual Conference of IEIE, 2021"
+    type: "Conference"
+    date: "2021.06"
+
+  - title: "Passenger-oriented On-Demand Mobility Services using C-ITS-based Autonomous Vehicles"
+    title_ko: "C-ITS 기반 자율주행자동차를 활용한 승객 중심의 온-디맨드 운송 서비스"
+    keywords: ["Demand Responsive Transit", "Autonomous Driving"]
+    authors: ["Ho Suk", "Taewoo Kim", "Hyungbin Park", "Junekyo Jhung", "Jaekwang Cha", "Shiho Kim"]
+    venue: "Summer Annual Conference of IEIE 2021"
+    type: "Conference"
+    date: "2021.06"
+    honor: "Hyundai Motor Group Paper Award"
+    honor_label: "Awarded"
+
+  - title: "An open-world novelty generator for authoring reinforcement learning environment of standardized toolkits"
+    keywords: ["Reinforcement Learning", "Environment Generation"]
+    authors: ["Sangho Lee", "Junbeom Park", "Ho Suk", "Taewoo Kim", "Pamul Yadav", "Shiho Kim"]
+    venue: "International Conference on Multi-disciplinary Trends in Artificial Intelligence 2021"
+    type: "Conference"
+    date: "2021.06"
+
+  - title: "Self-Driving like a Human driver instead of a Robocar: Personalized comfortable driving experience for autonomous vehicles"
+    keywords: ["Ride Comfort", "Maneuver Control", "Autonomous Driving"]
+    authors: ["Il Bae", "Jaeyoung Moon", "Junekyo Jhung", "Ho Suk", "Taewoo Kim", "Hyunbin Park", "Jaekwang Cha", "Jinhyuk Kim", "Dohyun Kim", "Shiho Kim"]
+    venue: "NeurIPS 2019 Workshop: Machine Learning for Autonomous Driving"
+    type: "Conference Workshop"
+    date: "2019.12"
+
+patents:
+  - title: "Method and System for Subscriber Module-Independent Access Authentication and Security Context Key Establishment in Mobile Communication Using Zero-Knowledge Proofs"
+    title_ko: "영지식 증명을 이용하는 이동통신 가입자 모듈 비의존 접속 인증 및 보안 컨텍스트 키 설정방법과 시스템"
+    number: "10-2026-0162204"
+    country: "Korea"
+    date: "2026.08"
+
+  - title: "Method and System for Anonymity-based Cooperative Perception using Zero-knowledge Identity Proofs"
+    title_ko: "영지식 신원 증명을 이용한 익명성 기반 협력 인지 방법 및 시스템"
+    number: "10-2026-0021434"
+    country: "Korea"
+    date: "2026.02"
+
+  - title: "System and Method for Utilizing Deep Ensemble-based AI Model Uncertainty as a SOTIF Metric in Autonomous Driving Systems"
+    title_ko: "딥 앙상블 기반 AI 모델의 불확실성을 자율주행시스템의 SOTIF 지표로 활용하는 장치 및 방법"
+    number: "10-2025-0182105"
+    country: "Korea"
+    date: "2025.11"
+
+  - title: "Driving Automation Apparatus and Method"
+    title_ko: "주행 자동화 장치 및 방법"
+    number: "10-2023-0005272"
+    country: "Korea"
+    date: "2023.01"
+
+projects:
+  - title: "Development of digital innovation elements to enhance the safety of complex autonomous mobility"
+    title_ko: "복합 자율 모빌리티 안전성 향상을 위한 디지털 혁신요소기술 개발"
+    items:
+      - "Research and development of fault tolerant autonomous driving systems based on redundancy and deep learning uncertainty quantification."
+      - "Research and development of zero-knowledge proof-based inter-mobility communication."
+    sponsor: "Ministry of Science and ICT of Korea"
+    start: "2025.04"
+    end: "2026.09"
+
+  - title: "Development of an AI processor based on reinforcement learning that can adapt to dynamic environmental changes"
+    title_ko: "동적 환경 변화에 적응 가능한 강화학습 기반의 인공지능 프로세서 개발"
+    items:
+      - "Researching the reinforcement learning-based autonomous driving decision algorithms for delivery robots."
+    sponsor: "Ministry of Science and ICT of Korea"
+    start: "2022.04"
+    end: "2025.12"
+
+  - title: "Development of technology to verify the effectiveness of service scenarios for responding to autonomous driving-related laws and regulations"
+    title_ko: "자율주행 관련 법규 및 규제 대응 서비스 시나리오 실효성 검증 기술 개발"
+    items:
+      - "Researching the autonomous driving path prediction algorithms based on uncertainty in deep neural network model output."
+    sponsor: "Ministry of Science and ICT of Korea"
+    start: "2021.04"
+    end: "2024.12"
+
+  - title: "Development of AI technology that continuously self-improves in response to changing real-world situations"
+    title_ko: "현실 세계에서 변화하는 상황에 따라 지속적으로 자가 개선하는 인공지능 기술 개발"
+    items:
+      - "Researching the reinforcement learning algorithms that adapt to changes in environment and agent form."
+    sponsor: "Ministry of Science and ICT of Korea"
+    start: "2020.04"
+    end: "2021.12"
+
+  - title: "Establishment and demonstration of an autonomous car-sharing service linked to the Seoul C-ITS autonomous cooperative driving testbed"
+    title_ko: "서울 C-ITS 자율협력주행 테스트베드와 연계한 자율주행 카셰어링 공유서비스 구축 및 실증"
+    items:
+      - "Connecting the Seoul's C-ITS (Cooperative Intelligent Transport Systems) and autonomous vehicles via 5G."
+      - "Establishing an autonomous car sharing service."
+    sponsor: "Seoul Metropolitan Government"
+    start: "2019.12"
+    end: "2021.02"
+
+  - title: "Seoul Smart Mobility Expo public test drive event"
+    title_ko: "서울 스마트 모빌리티 엑스포 공개시승행사"
+    items:
+      - "Verifying the deep learning-based autonomous driving systems in complex scenarios."
+    sponsor: "Seoul Metropolitan Government"
+    start: "2019.10"
+    end: "2019.11"
+
+  - title: "Sangam Autonomous Driving Festival public test drive event"
+    title_ko: "상암 자율주행 페스티벌 공개시승행사"
+    items:
+      - "Implementing the multipath-robust INS (Inertial Navigation System) positioning system by integrating IMU (Inertial Measurement Unit) and RTK (Real-Time Kinematic) with GNSS (Global Navigation Satellite System)"
+    sponsor: "Seoul Metropolitan Government / Ministry of Land, Infrastructure and Transport of Korea / Ministry of Science and ICT of Korea"
+    start: "2019.05"
+    end: "2019.06"
+
+  - title: "Autonomous driving-based car sharing test operation event"
+    title_ko: "자율주행 기반 카셰어링 시험운영행사"
+    items:
+      - "Implementing the GNSS-based autonomous driving call function."
+    sponsor: "Ministry of Land, Infrastructure and Transport of Korea / SK Telecom / Socar"
+    start: "2018.10"
+    end: "2018.11"
+
+  - title: "Development of autonomous driving path planning and driving control technology"
+    title_ko: "자율주행 경로계획 및 주행제어 기술 개발"
+    items:
+      - "Developing the deep learning-based autonomous vehicles."
+      - "Implementing the camera-based perception and GNSS (Global Navigation Satellite System)-based positioning systems."
+    sponsor: "SK Telecom"
+    start: "2018.07"
+    end: "2020.02"
+
+awards:
+  - title: "Hyundai Motor Group Paper Award"
+    detail: "Summer Annual Conference of IEIE 2021"
+    date: "2021.07"
+  - title: "Yonsei University President Award Certificate"
+    detail: "Yonsei University Leadership Development Certificate - Platinum Veritas Rank"
+    date: "2017.01"
+  - title: "SERI (Samsung Economic Research Institute) 2nd Prize"
+    detail: "SERI (Samsung Economic Research Institute) EU Academy 6th Course"
+    date: "2015.05"
+
+academic_services:
+  - event: "ACM WWW 2026 Workshop - Zero-knowledge proof And Blockchain for WEB 4.0: Advancing the Post-quantum And Decentralized era (ZABAPAD)"
+    role: "Organizer"
+    location: "Dubai, United Arab Emirates"
+    date: "2026.04"
+  - event: "NeurIPS 2023 Workshop - Machine Learning for Autonomous Driving (ML4AD)"
+    role: "Committee"
+    location: "New Orleans, United States"
+    date: "2023.12"
+  - event: "IEEE IV (Intelligent Vehicles) 2023"
+    role: "Reviewer"
+    location: "Anchorage, United States"
+    date: "2023.06"
+  - event: "NeurIPS 2022 Workshop - Machine Learning for Autonomous Driving (ML4AD)"
+    role: "Committee"
+    location: "New Orleans, United States"
+    date: "2022.12"
+  - event: "IEEE ITSC (Intelligent Transportation Systems Conference) 2022"
+    role: "Reviewer"
+    location: "Macau, China"
+    date: "2022.10"
+  - event: "IEEE IV (Intelligent Vehicles) 2022"
+    role: "Reviewer"
+    location: "Aachen, Germany"
+    date: "2022.06"
+  - event: "IEEE ICRA (International Conference on Robotics and Automation) 2022 Workshop - Fresh Perspectives on the Future of Autonomous Driving"
+    role: "Committee"
+    location: "Philadelphia, United States"
+    date: "2022.05"
+  - event: "NeurIPS 2021 Workshop - Machine Learning for Autonomous Driving (ML4AD)"
+    role: "Committee"
+    location: "Virtual"
+    date: "2021.12"
+
+skills:
+  - area: "Project Planning and Management"
+    text: "In charge of five national projects of the Ministry of Science and ICT of Korea."
+  - area: "Programming"
+    main: "Python"
+    sub: "C/C++, Java"
+  - area: "Machine Learning"
+    main: "PyTorch"
+    sub: "TensorFlow"
+  - area: "Simulation"
+    main: "CARLA (Unreal Engine 4)"
+    sub: "MuJoCo"
+
+# `number` is shown on the website only; the CV leaves it out.
+certificates:
+  - title: "TOEIC (Test Of English for International Communication)"
+    score: "970/990 Points (Top 2%)"
+    issuer: "ETS (Educational Testing Service)"
+    number: "039249-0314001501"
+    date: "2016.08.28"
+  - title: "TEPS (Test of English Proficiency developed by Seoul national university)"
+    score: "462/600 Points (Top 9.52%)"
+    issuer: "Seoul National University"
+    number: "RNEKQ8510EKFG"
+    date: "2020.12.06"
+  - title: "Engineer Information Processing"
+    title_ko: "정보처리기사"
+    issuer: "Ministry of Science and ICT of Korea"
+    number: "18201050949Z"
+    date: "2018.05.25"
+  - title: "Computer Specialist in Spreadsheet & Database Level-2"
+    title_ko: "컴퓨터활용능력 2급"
+    issuer: "Ministry of Employment and Labor of Korea"
+    number: "15-K9-040429"
+    date: "2015.07.17"
+  - title: "MOS (Microsoft Office Specialist) PowerPoint"
+    issuer: "Microsoft"
+    number: "wnm33-4Svc"
+    date: "2015.05.23"
+
+educational_programs:
+  - title: "Samsung - SCSC (Samsung Convergence Software Course)"
+    title_ko: "삼성 - SCSC"
+    detail: "4th Course"
+    start: "2015.09"
+    end: "2017.08"
+  - title: "SERI (Samsung Economic Research Institute) - EU Academy"
+    title_ko: "삼성경제연구소 - EU 아카데미"
+    detail: "6th Course (10 Classes)"
+    start: "2015.03"
+    end: "2015.05"
+    honor: "2nd Prize"
+  - title: "Financial Supervisory Service of Korea - FSS Financial Academy"
+    title_ko: "금융감독원 - FSS 금융아카데미"
+    detail: "General Course (5 Classes)"
+    start: "2015.03"
+    end: "2015.05"
+  - title: "Bank of Korea - Friday Lecture"
+    title_ko: "한국은행 - 금요강좌"
+    detail: "Basic Economics Course (25 Classes)"
+    start: "2015.01"
+    end: "2016.02"
+
+other_services:
+  - title: "National IT Industry Promotion Agency (NIPA) - Evaluation Committee Member"
+    title_ko: "정보통신산업진흥원 - 평가위원"
+    start: "2026.06"
+    end: "Present"
+  - title: "Republic of Korea Army - Technical Research Personnel"
+    title_ko: "대한민국 육군 - 전문연구요원"
+    start: "2021.09"
+    end: "2024.08"
+  - title: "Bank of Korea - Economic Education Volunteer Group"
+    title_ko: "한국은행 - 경제교육 봉사단"
+    start: "2016.03"
+    end: "2016.12"
+  - title: "Yonsei University - Volunteer Coordinators (Volunteer Club)"
+    title_ko: "연세대학교 - 학생봉사팀장단"
+    role: "13th Head"
+    detail: "100 Hours of Service"
+    start: "2015.03"
+    end: "2016.02"
+  - title: "Ministry of Strategy and Finance of Korea - University Student Economic Education Volunteer Group"
+    title_ko: "기획재정부 - 대학생 경제교육봉사단"
+    detail: "47 Hours of Service"
+    start: "2014.09"
+    end: "2014.12"
