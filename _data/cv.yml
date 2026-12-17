@@ -378,11 +378,6 @@ skills:
 
 # `number` is shown on the website only; the CV leaves it out.
 certificates:
-  - title: "TOEIC (Test Of English for International Communication)"
-    score: "970/990 Points (Top 2%)"
-    issuer: "ETS (Educational Testing Service)"
-    number: "039249-0314001501"
-    date: "2016.08.28"
   - title: "TEPS (Test of English Proficiency developed by Seoul national university)"
     score: "462/600 Points (Top 9.52%)"
     issuer: "Seoul National University"
@@ -393,6 +388,11 @@ certificates:
     issuer: "Ministry of Science and ICT of Korea"
     number: "18201050949Z"
     date: "2018.05.25"
+  - title: "TOEIC (Test Of English for International Communication)"
+    score: "970/990 Points (Top 2%)"
+    issuer: "ETS (Educational Testing Service)"
+    number: "039249-0314001501"
+    date: "2016.08.28"
   - title: "Computer Specialist in Spreadsheet & Database Level-2"
     title_ko: "컴퓨터활용능력 2급"
     issuer: "Ministry of Employment and Labor of Korea"

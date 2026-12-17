@@ -19,10 +19,6 @@ permalink: /
       <li><a href="{{ p.linkedin }}">LinkedIn</a></li>
     </ul>
   </div>
-  <figure class="figure">
-    {% include trajectory.svg %}
-    <figcaption>One observed track, three predicted futures, and how sure the model is about each. My work is about acting safely on predictions like these.</figcaption>
-  </figure>
 </header>
 
 <!-- Career & education ------------------------------------------------- -->
@@ -101,7 +97,7 @@ permalink: /
           {%- endcase -%}
         </p>
         {%- if pub.honor %}<p class="honor"><span>{{ pub.honor_label }}:</span> {{ pub.honor }}</p>{% endif %}
-        {%- if pub.keywords %}<p class="keywords">{{ pub.keywords | join: ", " }}</p>{% endif %}
+        {%- if pub.keywords %}<p class="keywords"><span class="label">Keywords:</span> {{ pub.keywords | join: ", " }}</p>{% endif %}
       </div>
     </li>
     {%- assign last_year = year -%}

@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------------
    Ho Suk: personal site
-   Colours: navy ink on white; lane-marking yellow is reserved for
-   uncertainty bands in the figure and for your own name in author lists.
+   Colours: navy ink on white; lane-marking yellow marks your own name in
+   author lists and the current section in the menu.
    Type: Barlow Semi Condensed (after US highway signage) for headings,
    IBM Plex Sans / Plex Sans KR for reading.
    ------------------------------------------------------------------------ */
@@ -252,47 +252,6 @@ main > section,
 }
 .cv-button:hover { background: #24325a; }
 
-.figure { margin-top: 1.25rem; }
-.figure figcaption {
-  margin-top: 0.6rem;
-  max-width: 34em;
-  color: var(--slate);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-/* Trajectory figure */
-.traj { display: block; width: 100%; height: auto; overflow: visible; }
-.traj .edge { stroke: var(--mist); stroke-width: 1.5; }
-.traj .lane { stroke: #ccd2db; stroke-width: 1.5; stroke-dasharray: 16 14; }
-.traj .band { fill: var(--lane); fill-opacity: calc(var(--p) * 0.8); }
-.traj .path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 0.012 0.009; stroke-opacity: calc(0.35 + var(--p)); }
-.traj .prob { fill: var(--ink); font: 500 13px var(--sans); font-variant-numeric: tabular-nums; }
-.traj .track { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
-.traj .sample { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
-.traj .now { fill: var(--ink); }
-.traj .now-halo { fill: none; stroke: var(--ink); stroke-opacity: 0.25; stroke-width: 1.5; }
-
-/* One orchestrated moment on load: the track is drawn, then the futures open out. */
-@media (prefers-reduced-motion: no-preference) {
-  .traj .track { stroke-dasharray: 1; animation: draw 0.9s ease-out both; }
-  .traj .sample { animation: appear 0.2s ease-out both; animation-delay: calc(var(--i) * 85ms); }
-  .traj .now, .traj .now-halo { animation: appear 0.3s ease-out 0.85s both; }
-  .traj .mode {
-    transform-box: view-box;
-    transform-origin: 300px 110px;
-    animation: fan 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.95s both;
-  }
-  .traj .mode-left { animation-delay: 1.07s; }
-  .traj .mode-right { animation-delay: 1.19s; }
-}
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fan {
-  from { opacity: 0; transform: scale(0.3); }
-  to { opacity: 1; transform: none; }
-}
-
 /* Sections --------------------------------------------------------------- */
 
 main > section,
@@ -356,7 +315,7 @@ section > h2 {
 .facts dt { color: var(--slate); }
 .facts dd { color: var(--ink-2); }
 
-/* Career timeline: the same dots as the observed track in the figure */
+/* Career timeline */
 .timeline .entry { position: relative; padding-left: 1.6rem; }
 .timeline .entry::before,
 .timeline .entry::after {
@@ -408,11 +367,7 @@ h3.group {
   line-height: 1.1;
   color: var(--ink);
 }
-.pubs .new-year:not(:first-child) {
-  margin-top: 0.75rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--mist);
-}
+.pubs .new-year:not(:first-child) { margin-top: 0.75rem; }
 .pub-title { font-size: 1.0625rem; }
 .authors { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--ink-2); }
 mark.me {
@@ -427,6 +382,7 @@ mark.me {
 .honor { margin-top: 0.2rem; font-size: 0.9375rem; font-weight: 600; }
 .honor span { font-weight: 400; color: var(--slate); }
 .keywords { margin-top: 0.3rem; font-size: 0.875rem; color: var(--slate); }
+.keywords .label { font-weight: 500; color: var(--ink-2); }
 
 /* Projects */
 .points { margin-top: 0.4rem; }
@@ -457,10 +413,7 @@ mark.me {
 .skills .main { display: block; color: var(--ink); font-size: 1rem; }
 .skills .sub { display: block; color: var(--slate); }
 
-/* Secondary sections: same structure, quieter */
-.minor { margin-top: 1rem; }
-.minor > section { margin-top: 3.5rem; }
-.minor section > h2 { font-size: 1.625rem; margin-bottom: 1.25rem; }
+/* Secondary sections: same headings, quieter entries */
 .minor .entry { padding-bottom: 1.2rem; }
 .minor .entry h3 { font-size: 1rem; font-weight: 500; }
 .minor .detail { font-size: 0.9375rem; color: var(--ink-2); }
@@ -492,9 +445,6 @@ mark.me {
     height: var(--gutter);
     margin-top: 0.45rem;
   }
-  .figure { grid-column: 1 / -1; margin-top: 3rem; }
-  .figure figcaption { margin-left: calc(var(--gutter) + var(--gap)); }
-
   section > h2,
   .lede,
   h3.group,
@@ -539,14 +489,12 @@ mark.me {
   .bar-nav { margin-left: auto; }
   .intro { padding-top: 2rem; }
   section > h2 { font-size: 1.875rem; }
-  .figure { margin-inline: -0.5rem; }
-  .figure figcaption { margin-inline: 0.5rem; }
   .pubs .new-year .year { font-size: 1.375rem; display: block; margin-bottom: 0.35rem; }
 }
 
 /* Print: the PDF CV is the printable version, but keep the page clean. */
 @media print {
-  .bar, .skip, .figure, .foot a { display: none; }
+  .bar, .skip, .foot a { display: none; }
   body { font-size: 10.5pt; }
   main > section, .minor > section { break-inside: auto; margin-top: 1.5rem; }
   .entry { break-inside: avoid; }

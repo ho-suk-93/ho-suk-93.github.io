@@ -24,7 +24,7 @@ sh cv/build.sh
 - [Typst](https://typst.app) CLI(`brew install typst`, `winget install --id Typst.Typst`) 또는 Python 패키지(`pip install typst`)가 필요합니다.
 - 처음 실행할 때 글꼴(Barlow Semi Condensed, IBM Plex Sans, IBM Plex Sans KR)을 `cv/fonts/`에 내려받습니다. 이 폴더는 커밋되지 않습니다.
 - 결과물은 `assets/cv/CV.pdf`에 저장되며, 이 파일을 커밋해야 사이트의 CV 링크에 반영됩니다.
-- CV 레이아웃은 `cv/cv.typ`에 있습니다. 인증서 발급번호와 연구 키워드는 사이트에만 표시하고 CV에서는 뺐습니다.
+- CV 레이아웃은 `cv/cv.typ`에 있습니다. 인증서 발급번호는 사이트에만 표시하고 CV에서는 뺐습니다.
 
 ## 파일 구조
 
@@ -33,7 +33,6 @@ sh cv/build.sh
 | `_data/cv.yml` | 사이트와 CV가 함께 쓰는 내용 |
 | `index.html` | 메인 페이지 템플릿 (Liquid) |
 | `_layouts/default.html` | 상단 바, 섹션 메뉴, 푸터 |
-| `_includes/trajectory.svg` | 상단 그림 (관측 궤적 + 불확실성이 있는 세 가지 예측 궤적) |
 | `_includes/range.html` | 기간 표시 조각 |
 | `assets/css/style.css` | 스타일 (Sass 없이 일반 CSS) |
 | `cv/cv.typ`, `cv/build.sh` | CV 템플릿과 빌드 스크립트 |

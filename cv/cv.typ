@@ -170,6 +170,7 @@
       #soft(authors(pub.authors)) \
       #emph(pub.venue) #meta[[#kind(pub.type)]]
       #if opt(pub, "honor") != none [\ #meta[#pub.honor_label:] #text(font: sans-600, weight: 600, size: 8.6pt, pub.honor)]
+      #if opt(pub, "keywords") != none [\ #text(font: sans-500, size: 8.4pt, weight: 500, fill: ink2)[Keywords:] #meta(pub.keywords.join(", "))]
     ]
     last = y
   }
