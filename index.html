@@ -73,7 +73,7 @@ permalink: /
 <!-- Publications -------------------------------------------------------- -->
 <section id="publications" data-label="Publications">
   <h2>Publications</h2>
-  <p class="lede">{{ cv.publications | size }} papers, chapters, and books. An asterisk (*) marks equal contribution. Citations are on <a href="{{ p.scholar }}">Google Scholar</a>.</p>
+  <p class="lede">An asterisk (*) marks equal contribution.<br />Citations are on <a href="{{ p.scholar }}">Google Scholar</a>.</p>
   <ol class="entries pubs">
     {%- assign last_year = "" -%}
     {%- for pub in cv.publications %}
@@ -90,8 +90,8 @@ permalink: /
           {%- endfor -%}
         </p>
         {%- assign kind = pub.type -%}
-        {%- if pub.type == "Conference Workshop" -%}{%- assign kind = "Workshop" -%}{%- elsif pub.type == "Conference - Oral" -%}{%- assign kind = "Conference (oral)" -%}{%- endif %}
-        <p class="venue"><span class="kind">{{ kind }}</span> <cite>{{ pub.venue }}</cite></p>
+        {%- if pub.type == "Conference Workshop" -%}{%- assign kind = "Workshop" -%}{%- elsif pub.type == "Conference - Oral" -%}{%- assign kind = "Conference (Oral)" -%}{%- endif %}
+        <p class="venue"><cite>{{ pub.venue }}</cite> <span class="kind">{{ kind }}</span></p>
         {%- if pub.honor %}<p class="honor"><span>{{ pub.honor_label }}:</span> {{ pub.honor }}</p>{% endif %}
         {%- if pub.keywords %}<p class="keywords"><span class="label">Keywords:</span> {{ pub.keywords | join: ", " }}</p>{% endif %}
       </div>
