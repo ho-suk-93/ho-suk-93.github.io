@@ -1,67 +1,97 @@
 <!doctype html>
+{%- assign p = site.data.cv.profile -%}
 <html lang="{{ site.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      {% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}
-    </title>
-    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <title>{{ p.name }} | {{ p.role }}, {{ p.org }}</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="{{ p.name }}" />
+    <meta property="og:description" content="{{ page.description | default: site.description | escape }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta property="og:image" content="{{ '/assets/img/H_S_700.jpg' | absolute_url }}" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
   </head>
 
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="brand">
-          <a class="brand-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-        </div>
+    <a class="skip" href="#main">Skip to content</a>
 
-        <nav class="nav">
-          <a class="nav-link" href="#publications">Publications</a>
-          <a class="nav-link" href="#academic-services">Academic Services</a>
-          <a class="nav-link nav-cta" href="{{ '/assets/cv/CV.pdf' | relative_url }}">CV</a>
+    <header class="bar" id="top">
+      <div class="bar-inner">
+        <a class="bar-name" href="#top">{{ p.name }}</a>
+        <span class="bar-where" aria-hidden="true"></span>
+
+        <nav class="bar-nav" aria-label="Sections">
+          <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="toc">Sections</button>
+          <ol class="toc" id="toc" hidden>
+            {%- for s in site.sections %}
+            <li><a href="#{{ s.id }}">{{ s.title }}</a></li>
+            {%- endfor %}
+          </ol>
         </nav>
+        <a class="bar-cv" href="{{ p.cv | relative_url }}">CV (PDF)</a>
       </div>
     </header>
 
-    <main class="site-main">
-      <div class="container">
-        {{ content }}
-      </div>
+    <main id="main">
+      {{ content }}
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-left">
-          <div class="footer-title">{{ site.title }}</div>
-        </div>
-        <div class="footer-right">
-          <div class="footer-meta">© {{ "now" | date: "%Y" }} · Built with GitHub Pages</div>
-        </div>
-      </div>
+    <footer class="foot">
+      <p>Last updated {{ site.time | date: "%B %Y" }}</p>
+      <p><a href="#top">Back to top</a></p>
     </footer>
 
     <script>
-      const links = Array.from(document.querySelectorAll('.nav-link'))
-        .filter(a => a.getAttribute('href') && a.getAttribute('href').startsWith('#'));
+      (function () {
+        var toggle = document.querySelector('.bar-toggle');
+        var toc = document.getElementById('toc');
+        var where = document.querySelector('.bar-where');
 
-      const sections = links
-        .map(a => document.querySelector(a.getAttribute('href')))
-        .filter(Boolean);
-
-      const setActive = () => {
-        const y = window.scrollY + 140;
-        let idx = 0;
-        for (let i = 0; i < sections.length; i++) {
-          if (sections[i].offsetTop <= y) idx = i;
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toc.hidden = !open;
         }
-        links.forEach(l => l.classList.remove('active'));
-        if (links[idx]) links[idx].classList.add('active');
-      };
+        toggle.addEventListener('click', function () {
+          setOpen(toc.hidden);
+        });
+        toc.addEventListener('click', function (e) {
+          if (e.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !toc.hidden) { setOpen(false); toggle.focus(); }
+        });
+        document.addEventListener('click', function (e) {
+          if (!toc.hidden && !e.target.closest('.bar-nav')) setOpen(false);
+        });
 
-      window.addEventListener('scroll', setActive, { passive: true });
-      window.addEventListener('load', setActive);
+        // Show which section is being read in the top bar.
+        var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+        var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+        function update() {
+          var y = window.scrollY + 120;
+          var current = null;
+          sections.forEach(function (s) { if (s.offsetTop <= y) current = s; });
+          var label = current && current.dataset.label ? current.dataset.label : '';
+          if (where.textContent !== label) where.textContent = label;
+          links.forEach(function (a) {
+            var on = current && a.getAttribute('href') === '#' + current.id;
+            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          });
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('load', update);
+        update();
+      })();
     </script>
   </body>
 </html>

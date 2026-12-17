@@ -1,25 +1,41 @@
 title: "Ho Suk"
-description: "Ho Suk's Personal Website"
-url: ""        # 커스텀 도메인 쓰면 https://example.com
-baseurl: ""    # 보통 비워둠. (프로젝트 페이지면 "/repo-name")
-lang: "en"     # 필요하면 "ko"로 변경
+description: "Ho Suk is a Staff Engineer at Samsung Electronics working on the safety of AI-based autonomous systems: uncertainty quantification, trajectory prediction, and ISO 26262 / ISO 21448."
+url: "https://ho-suk-93.github.io"
+baseurl: ""
+lang: "en"
 
-show_description: false
-
-# 기본 설정
 markdown: kramdown
 kramdown:
   input: GFM
 
-# 깃허브 pages에서 안전한 플러그인만 사용 (추가 플러그인 불필요)
+# Page content lives in _data/cv.yml. The CV source (cv/) is not published.
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+  - cv
 
-# 연락/링크 (표시만 해두고 index.md에서 필요에 맞게 사용)
-social:
-  email: "sukho93@yonsei.ac.kr"
-  github: "ho-suk-93"
-  scholar: "https://scholar.google.com/citations?user=OSkFZZAAAAAJ&hl=en"
-  linkedin: "https://www.linkedin.com/in/ho-suk-6652a7106/"
+# Order and labels of the sections listed in the "Sections" menu.
+sections:
+  - id: experience
+    title: "Career & education"
+  - id: research
+    title: "Research"
+  - id: publications
+    title: "Publications"
+  - id: patents
+    title: "Patents"
+  - id: projects
+    title: "Projects"
+  - id: awards
+    title: "Awards"
+  - id: academic-services
+    title: "Academic services"
+  - id: skills
+    title: "Skills"
+  - id: certificates
+    title: "Certificates"
+  - id: educational-programs
+    title: "Educational programs"
+  - id: other-services
+    title: "Other services"
