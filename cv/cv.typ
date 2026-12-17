@@ -161,7 +161,8 @@
 #entry(meta[Main])[#cv.research.main.map(r => r.short).join(", ")]
 #entry(meta[Related])[#cv.research.sub.map(r => r.short).join(", ")]
 
-#section(note: [#cv.publications.len() items. \* Equal contribution.])[Publications]
+#section[Publications]
+#block(below: 1.2em, grid(columns: (gutter, 1fr), column-gutter: gap, [], text(size: 8.4pt, fill: slate)[An asterisk (\*) marks equal contribution. \ Citations are on #link(p.scholar)[Google Scholar].]))
 #{
   let last = none
   for pub in cv.publications {
