@@ -87,7 +87,10 @@
 
 #let authors(list) = list.map(a => if a.starts-with(p.name) { text(font: sans-600, weight: 600, fill: ink, a) } else { a }).join(", ")
 
-#let kind(t) = if t == "Conference Workshop" { "Workshop" } else if t == "Conference - Oral" { "Conference, oral" } else { t }
+#let kind(t) = if t == "Conference Workshop" { "Workshop" } else if t == "Conference - Oral" { "Conference (oral)" } else { t }
+
+// Publication type as a small outlined label.
+#let badge(t) = box(stroke: 0.5pt + slate.lighten(35%), radius: 1.5pt, inset: (x: 2.5pt), outset: (y: 1.6pt), text(size: 7.2pt, fill: slate, t))
 
 #let short-url(u) = u.replace("https://", "").replace("http://", "").replace("www.", "").trim("/", at: end)
 
@@ -168,9 +171,9 @@
       #strong(pub.title) \
       #if opt(pub, "title_ko") != none [#ko(pub.title_ko) \ ]
       #soft(authors(pub.authors)) \
-      #emph(pub.venue) #meta[[#kind(pub.type)]]
+      #badge(kind(pub.type))#h(4pt)#emph(pub.venue)
       #if opt(pub, "honor") != none [\ #meta[#pub.honor_label:] #text(font: sans-600, weight: 600, size: 8.6pt, pub.honor)]
-      #if opt(pub, "keywords") != none [\ #text(font: sans-500, size: 8.4pt, weight: 500, fill: ink2)[Keywords:] #meta(pub.keywords.join(", "))]
+      #if opt(pub, "keywords") != none [\ #meta[Keywords: #pub.keywords.join(", ")]]
     ]
     last = y
   }

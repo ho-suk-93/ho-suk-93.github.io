@@ -378,11 +378,21 @@ mark.me {
 }
 .venue { margin-top: 0.1rem; font-size: 0.9375rem; color: var(--ink-2); }
 .venue cite { font-style: italic; }
-.venue .kind { color: var(--slate); }
+.venue .kind {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0 0.4em;
+  border: 1px solid #c3cad5;
+  border-radius: 3px;
+  color: var(--slate);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
 .honor { margin-top: 0.2rem; font-size: 0.9375rem; font-weight: 600; }
 .honor span { font-weight: 400; color: var(--slate); }
 .keywords { margin-top: 0.3rem; font-size: 0.875rem; color: var(--slate); }
-.keywords .label { font-weight: 500; color: var(--ink-2); }
 
 /* Projects */
 .points { margin-top: 0.4rem; }
@@ -412,11 +422,6 @@ mark.me {
 .skills dd { margin-top: 0.2rem; color: var(--ink-2); font-size: 0.9375rem; }
 .skills .main { display: block; color: var(--ink); font-size: 1rem; }
 .skills .sub { display: block; color: var(--slate); }
-
-/* Secondary sections: same headings, quieter entries */
-.minor .entry { padding-bottom: 1.2rem; }
-.minor .entry h3 { font-size: 1rem; font-weight: 500; }
-.minor .detail { font-size: 0.9375rem; color: var(--ink-2); }
 
 /* Footer */
 .foot {
