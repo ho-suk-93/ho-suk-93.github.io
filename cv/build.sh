@@ -30,6 +30,7 @@ for w in Regular Medium SemiBold; do
 done
 
 OUT=assets/cv/CV.pdf
+mkdir -p "$(dirname "$OUT")"
 if command -v typst >/dev/null 2>&1; then
   typst compile --root . --font-path "$FONTS" --ignore-system-fonts cv/cv.typ "$OUT"
 else
