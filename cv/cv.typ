@@ -22,6 +22,9 @@
 
 #let gutter = 20mm   // hanging dates
 #let gap = 5mm
+// Vertical rhythm: lines inside an item < gap between items < gap before a section.
+#let item-gap = 1.6em
+#let section-gap = 2.2em
 
 #set document(title: p.name + ", Curriculum Vitae", author: p.name)
 #set page(
@@ -51,7 +54,7 @@
 
 #let when(body) = text(size: 8pt, fill: slate, number-width: "tabular", body)
 
-#let entry(date, body, below: 0.95em) = block(
+#let entry(date, body, below: item-gap) = block(
   breakable: false,
   below: below,
   grid(
@@ -63,8 +66,8 @@
 )
 
 #let section(title, note: none) = block(
-  above: 1.35em,
-  below: 0.8em,
+  above: section-gap,
+  below: 1em,
   sticky: true,
   grid(
     columns: (gutter, 1fr),
@@ -161,7 +164,7 @@
   for pub in cv.publications {
     let y = pub.date.slice(0, 4)
     let mark = if y != last { text(font: sign, stretch: 87.5%, weight: 600, size: 10.5pt, fill: ink, y) } else { [] }
-    entry(mark, below: 0.95em)[
+    entry(mark)[
       #strong(pub.title) \
       #if opt(pub, "title_ko") != none [#ko(pub.title_ko) \ ]
       #soft(authors(pub.authors)) \
