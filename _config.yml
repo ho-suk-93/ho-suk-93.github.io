@@ -18,9 +18,9 @@ exclude:
 # Order and labels of the sections listed in the "Sections" menu.
 sections:
   - id: experience
-    title: "Career & education"
+    title: "Career & Education"
   - id: research
-    title: "Research"
+    title: "Research Interests"
   - id: publications
     title: "Publications"
   - id: patents
@@ -30,12 +30,12 @@ sections:
   - id: awards
     title: "Awards"
   - id: academic-services
-    title: "Academic services"
+    title: "Academic Services"
   - id: skills
     title: "Skills"
   - id: certificates
     title: "Certificates"
   - id: educational-programs
-    title: "Educational programs"
+    title: "Educational Programs"
   - id: other-services
-    title: "Other services"
+    title: "Other Services"
