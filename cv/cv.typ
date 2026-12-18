@@ -65,19 +65,24 @@
   ),
 )
 
-#let section(title, note: none) = block(
+// Sections are separated by a hairline; the first one follows the header rule.
+#let divider = rgb("#d5dbe3")
+#let section(title, first: false) = block(
   above: section-gap,
   below: 1em,
   sticky: true,
-  grid(
-    columns: (gutter, 1fr),
-    column-gutter: gap,
-    [],
-    {
-      text(font: sign, stretch: 87.5%, weight: 600, size: 13pt, title)
-      if note != none { h(0.6em); text(size: 7.8pt, fill: slate, note) }
-    },
-  ),
+  {
+    if not first {
+      line(length: 100%, stroke: 0.4pt + divider)
+      v(1em)
+    }
+    grid(
+      columns: (gutter, 1fr),
+      column-gutter: gap,
+      [],
+      text(font: sign, stretch: 87.5%, weight: 600, size: 13pt, title),
+    )
+  },
 )
 
 #let ko(s) = text(font: sans-ko, size: 8.3pt, fill: slate, s)
@@ -127,17 +132,8 @@
 
 // ---------------------------------------------------------------- body
 
-#section[Experience]
-#for e in cv.experience.filter(e => e.kind == "work") {
-  entry(range(e.start, e.end))[
-    #strong(e.title), #e.org \
-    #for d in e.at("details", default: ()) [#soft(d) \ ]
-    #meta(e.location)
-  ]
-}
-
-#section[Education]
-#for e in cv.experience.filter(e => e.kind == "education") {
+#section(first: true)[Career & Education]
+#for e in cv.experience {
   entry(range(e.start, e.end))[
     #strong(e.title), #e.org \
     #for d in e.at("details", default: ()) [#soft(d) \ ]
@@ -157,7 +153,7 @@
   ]
 }
 
-#section[Research interests]
+#section[Research Interests]
 #entry(meta[Main])[#cv.research.main.map(r => r.short).join(", ")]
 #entry(meta[Related])[#cv.research.sub.map(r => r.short).join(", ")]
 
@@ -189,7 +185,7 @@
   ]
 }
 
-#section[Research projects]
+#section[Projects]
 #for pr in cv.projects {
   entry(range(pr.start, pr.end))[
     #strong(pr.title)
@@ -202,19 +198,19 @@
   ]
 }
 
-#section[Academic services]
-#for s in cv.academic_services {
-  entry(s.date)[
-    #s.event \
-    #text(size: 8.4pt, font: if s.role == "Organizer" { sans-600 } else { sans-500 }, weight: if s.role == "Organizer" { 600 } else { 500 }, fill: ink2, s.role)#meta[, #s.location]
-  ]
-}
-
 #section[Awards]
 #for a in cv.awards {
   entry(a.date)[
     #strong(a.title) \
     #meta(a.detail)
+  ]
+}
+
+#section[Academic Services]
+#for s in cv.academic_services {
+  entry(s.date)[
+    #s.event \
+    #text(size: 8.4pt, font: if s.role == "Organizer" { sans-600 } else { sans-500 }, weight: if s.role == "Organizer" { 600 } else { 500 }, fill: ink2, s.role)#meta[, #s.location]
   ]
 }
 
@@ -245,7 +241,7 @@
   ]
 }
 
-#section[Educational programs]
+#section[Educational Programs]
 #for e in cv.educational_programs {
   entry(range(e.start, e.end))[
     #e.title \
@@ -253,7 +249,7 @@
   ]
 }
 
-#section[Other services]
+#section[Other Services]
 #for o in cv.other_services {
   entry(range(o.start, o.end))[
     #o.title
