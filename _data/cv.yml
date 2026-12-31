@@ -15,16 +15,16 @@ profile:
   org: "Samsung Electronics"
   unit: "Intelligent Platform R&D Group"
   location: "Suwon, South Korea"
-  # Short introduction shown under your name. Written from the content of the
-  # site; please check the wording.
+  # Short introduction shown under your name, on the site and in the CV.
   bio: >-
-    I am a Staff Engineer in the Intelligent Platform R&D Group at Samsung
-    Electronics. My research asks how AI-based autonomous systems can stay safe
-    when their own models are uncertain, drawing on uncertainty quantification,
-    trajectory prediction, deep reinforcement learning, and the ISO 26262 and
-    ISO 21448 (SOTIF) safety standards. At Yonsei University, as a Ph.D.
-    student and then a postdoctoral researcher, I developed autonomous vehicles
-    and delivery-robot systems and demonstrated them on public roads in Seoul.
+    At Samsung Electronics, I research and develop AI services that users can
+    trust, optimized for on-device execution on Android. Before that, at Yonsei
+    University, as a Ph.D. student and then a postdoctoral researcher, I studied
+    how AI-based autonomous systems can stay safe when their own models are
+    uncertain, drawing on uncertainty quantification, trajectory prediction,
+    deep reinforcement learning, and the ISO 26262 and ISO 21448 (SOTIF) safety
+    standards. I also developed autonomous vehicles and delivery-robot systems
+    and demonstrated them on public roads in Seoul.
   email: "sukho93@yonsei.ac.kr"
   website: "https://ho-suk-93.github.io"
   scholar: "https://scholar.google.com/citations?user=OSkFZZAAAAAJ&hl=en"
@@ -242,7 +242,17 @@ patents:
     country: "Korea"
     date: "2023.01"
 
+# Funded projects take `sponsor`; in-house work takes `org` (shown unlabelled).
 projects:
+  - title: "Development of an on-device AI-based recommendation service"
+    title_ko: "온디바이스 AI 기반 추천 서비스 개발"
+    items:
+      - "Minimizing hallucinations to build a recommendation service that users can trust."
+      - "Optimizing on-device AI performance in the Android environment."
+    org: "Samsung Electronics"
+    start: "2026.10"
+    end: "Present"
+
   - title: "Development of digital innovation elements to enhance the safety of complex autonomous mobility"
     title_ko: "복합 자율 모빌리티 안전성 향상을 위한 디지털 혁신요소기술 개발"
     items:
@@ -368,7 +378,7 @@ skills:
     text: "In charge of five national projects of the Ministry of Science and ICT of Korea."
   - area: "Programming"
     main: "Python"
-    sub: "C/C++, Java"
+    sub: "C/C++, Java, Kotlin"
   - area: "Machine Learning"
     main: "PyTorch"
     sub: "TensorFlow"
@@ -378,6 +388,12 @@ skills:
 
 # `number` is shown on the website only; the CV leaves it out.
 certificates:
+  - title: "GenAI PowerUser"
+    issuer: "Samsung"
+    date: "2026.11.27"
+  - title: "SW Certificate"
+    issuer: "Samsung"
+    date: "2026.01.27"
   - title: "TEPS (Test of English Proficiency developed by Seoul national university)"
     score: "462/600 Points (Top 9.52%)"
     issuer: "Seoul National University"
