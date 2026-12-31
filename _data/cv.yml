@@ -256,8 +256,8 @@ projects:
   - title: "Development of digital innovation elements to enhance the safety of complex autonomous mobility"
     title_ko: "복합 자율 모빌리티 안전성 향상을 위한 디지털 혁신요소기술 개발"
     items:
-      - "Research and development of fault tolerant autonomous driving systems based on redundancy and deep learning uncertainty quantification."
-      - "Research and development of zero-knowledge proof-based inter-mobility communication."
+      - "Researching and developing fault-tolerant autonomous driving systems based on redundancy and deep learning uncertainty quantification."
+      - "Researching and developing zero-knowledge proof-based inter-mobility communication."
     sponsor: "Ministry of Science and ICT of Korea"
     start: "2025.04"
     end: "2026.09"
@@ -388,11 +388,11 @@ skills:
 
 # `number` is shown on the website only; the CV leaves it out.
 certificates:
-  - title: "GenAI PowerUser"
-    issuer: "Samsung"
+  - title: "GenAI PowerUser Level-3"
+    issuer: "Samsung Electronics"
     date: "2026.11.27"
-  - title: "SW Certificate"
-    issuer: "Samsung"
+  - title: "SW Certificate Professional"
+    issuer: "Samsung Electronics"
     date: "2026.01.27"
   - title: "TEPS (Test of English Proficiency developed by Seoul national university)"
     score: "462/600 Points (Top 9.52%)"
