@@ -133,7 +133,8 @@ permalink: /
           <li>{{ it }}</li>
           {%- endfor %}
         </ul>
-        <p class="meta">Sponsor: {{ pr.sponsor }}</p>
+        {%- if pr.sponsor %}<p class="meta">Sponsor: {{ pr.sponsor }}</p>{% endif %}
+        {%- if pr.org %}<p class="meta">{{ pr.org }}</p>{% endif %}
       </div>
     </li>
     {%- endfor %}
