@@ -128,7 +128,8 @@
 )
 #v(3mm)
 #line(length: 100%, stroke: 0.6pt + ink)
-#v(-1mm)
+#v(1.5mm)
+#par(justify: false, leading: 0.68em, soft(p.bio))
 
 // ---------------------------------------------------------------- body
 
@@ -194,7 +195,8 @@
     #for it in pr.items [
       #grid(columns: (3mm, 1fr), soft[–], soft(it))
     ]
-    #meta[Sponsor: #pr.sponsor]
+    #if opt(pr, "sponsor") != none { meta[Sponsor: #pr.sponsor] }
+    #if opt(pr, "org") != none { meta(pr.org) }
   ]
 }
 
@@ -232,14 +234,17 @@
   ),
 )
 
-#section[Certificates]
-#for c in cv.certificates {
-  entry(c.date.slice(0, 7))[
-    #c.title#if opt(c, "title_ko") != none [ #ko[(#c.title_ko)]]
-    #if opt(c, "score") != none [\ #soft(c.score)]
-    \ #meta(c.issuer)
-  ]
-}
+// Short section: keep it on one page instead of stranding an item.
+#block(breakable: false, above: section-gap, below: item-gap)[
+  #section[Certificates]
+  #for c in cv.certificates {
+    entry(c.date.slice(0, 7))[
+      #c.title#if opt(c, "title_ko") != none [ #ko[(#c.title_ko)]]
+      #if opt(c, "score") != none [\ #soft(c.score)]
+      \ #meta(c.issuer)
+    ]
+  }
+]
 
 #section[Educational Programs]
 #for e in cv.educational_programs {
